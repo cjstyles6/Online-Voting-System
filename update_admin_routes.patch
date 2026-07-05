@@ -1,0 +1,25 @@
+--- src/app/router/routes/protected.routes.jsx
++++ src/app/router/routes/protected.routes.jsx
+@@ -21,6 +21,10 @@
+ import { AdminResultsPage } from '@/pages/admin/results/AdminResultsPage.jsx';
+ import { RoutePlaceholder } from '../RoutePlaceholder.jsx';
+ import { AdminLayout } from '@/layouts/admin/AdminLayout.jsx';
++import AdminElectionsPage from '@/pages/admin/elections/AdminElectionsPage.jsx';
++import CreateElectionPage from '@/pages/admin/elections/CreateElectionPage.jsx';
++import AdminElectionDetailsPage from '@/pages/admin/elections/ElectionDetailsPage.jsx';
++import EditElectionPage from '@/pages/admin/elections/EditElectionPage.jsx';
+ 
+ export const protectedRoutes = {
+   element: <ProtectedRoute />,
+@@ -38,7 +42,10 @@
+               children: [
+                 { index: true, element: <Navigate replace to={ROUTES.admin.dashboard} /> },
+                 { path: 'dashboard', element: <RoutePlaceholder /> },
+-                { path: 'elections', element: <RoutePlaceholder /> },
++                { path: 'elections', element: <AdminElectionsPage /> },
++                { path: 'elections/create', element: <CreateElectionPage /> },
++                { path: 'elections/:id', element: <AdminElectionDetailsPage /> },
++                { path: 'elections/:id/edit', element: <EditElectionPage /> },
+                 { path: 'candidates', element: <RoutePlaceholder /> },
+                 { path: 'users', element: <RoutePlaceholder /> },
+                 { path: 'results', element: <AdminResultsPage /> },

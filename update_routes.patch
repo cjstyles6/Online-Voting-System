@@ -1,0 +1,47 @@
+--- src/app/router/routes/protected.routes.jsx
++++ src/app/router/routes/protected.routes.jsx
+@@ -19,6 +19,7 @@
+ import { CandidateAnalyticsPage } from '@/pages/candidate/analytics/CandidateAnalyticsPage.jsx';
+ import { AdminResultsPage } from '@/pages/admin/results/AdminResultsPage.jsx';
+ import { RoutePlaceholder } from '../RoutePlaceholder.jsx';
++import { AdminLayout } from '@/layouts/admin/AdminLayout.jsx';
+ 
+ export const protectedRoutes = {
+   element: <ProtectedRoute />,
+@@ -29,20 +30,22 @@
+         {
+           path: ROUTES.dashboard.root,
+           element: <RoutePlaceholder />,
+         },
+         {
+           element: <RoleBasedRoute allowedRoles={[ROLES.admin]} />,
+           children: [
+             {
+-              path: ROUTES.adminDashboard,
+-              element: (
+-                <ComingSoonPage
+-                  eyebrow="Admin workspace"
+-                  title="Admin dashboard is coming next."
+-                  description="Authentication and role routing are ready. Election management screens will be implemented in the dashboard phase."
+-                />
+-              ),
+-            },
+-            {
+-              path: 'results',
+-              element: <AdminResultsPage />,
+-            },
++              path: ROUTES.admin.root,
++              element: <AdminLayout />,
++              children: [
++                { index: true, element: <Navigate replace to={ROUTES.admin.dashboard} /> },
++                { path: 'dashboard', element: <RoutePlaceholder /> },
++                { path: 'elections', element: <RoutePlaceholder /> },
++                { path: 'candidates', element: <RoutePlaceholder /> },
++                { path: 'users', element: <RoutePlaceholder /> },
++                { path: 'results', element: <AdminResultsPage /> },
++                { path: 'audit-logs', element: <RoutePlaceholder /> },
++                { path: 'settings', element: <RoutePlaceholder /> },
++              ]
++            }
+           ],
+         },
